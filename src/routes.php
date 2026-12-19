@@ -93,8 +93,8 @@ return function (App $app) {
                 return $response->withRedirect($authUrl);
 
                 // Check given state against previously stored one to mitigate CSRF attack
-            } elseif (empty($_GET['state']) || ($_GET['state'] !== $_SESSION['oauth2state'])) {
-
+	    } elseif (empty($_GET['state']) || empty($_SESSION['oauth2state']) ||
+                ($_GET['state'] !== $_SESSION['oauth2state'])) {
                 unset($_SESSION['oauth2state']);
                 return $response->withJson(['error' => true, 'message' => 'Invalid state']);
 
