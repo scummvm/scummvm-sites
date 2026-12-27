@@ -207,13 +207,11 @@ class Controller
                     unset($options['redirectUri']);
                 };
                 $provider = new DropboxProvider($options);
+                // Workaround bad scope separator in the client by building the string ourselves
                 $tokenParams = [ 'scope' =>
-                    'account_info.read files.metadata.read files.content.write files.content.read'];
-
-                // This parameter is set for ScummVM 2.5.0+
-                if (($request->getQueryParams()['refresh_token'] ?? null) === 'true') {
-                    $tokenParams['token_access_type'] = 'offline';
-                }
+                    'account_info.read files.metadata.read files.content.write files.content.read',
+                    'token_access_type' => 'offline',
+                ];
                 $name = 'Dropbox';
                 break;
             case 'box':
