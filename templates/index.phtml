@@ -13,31 +13,31 @@
             <div class="content">
                 <p>Which cloud do you want to connect?</p>
                 <div class="links-list">
-                    <a id="db_link" href="/dropbox?refresh_token=true" class="link">
+                    <a id="db_link" href="/dropbox/271?refresh_token=true" class="link">
                         <img src="/images/dropbox.png" />
                         <b>Dropbox</b>
                     </a>
-                    <a id="od_link" href="/onedrive" class="link">
+                    <a id="od_link" href="/onedrive/271" class="link">
                         <img src="/images/onedrive.png" />
                         <b>OneDrive</b>
                     </a>
-                    <a id="gd_link" href="/gdrive" class="link">
+                    <a id="gd_link" href="/gdrive/271" class="link">
                         <img src="/images/google_drive.png" />
                         <b>Google Drive</b>
                     </a>
-                    <a id="bx_link" href="/box" class="link">
+                    <a id="bx_link" href="/box/271" class="link">
                         <img src="/images/box.png" />
                         <b>Box</b>
                     </a>
                 </div>
-                <p><label for="271_cb"><input type="checkbox" checked value="off" id="271_cb" onclick="refresh_links();" onchange="refresh_links();" /> ScummVM is version 2.7.1 or newer</label></p>
+                <p class="need_js"><label for="271_cb"><input type="checkbox" checked id="271_cb" onclick="refresh_links();" onchange="refresh_links();" />ScummVM is version 2.7.1 or newer</label></p>
             </div>
             <p>Please note: Clicking on the cloud icons will redirect you to the chosen cloud provider. Please review their privacy policies beforehand.</p>
         </div>
         <script>
 function refresh_links() {
     var e = document.getElementById("271_cb");
-    var use271 = (e.checked || e.value == "on");
+    var use271 = e.checked;
     var hrefs = {
         "db_link": ["/dropbox?refresh_token=true", "/dropbox/271?refresh_token=true"],
         "od_link": ["/onedrive", "/onedrive/271"],
@@ -53,9 +53,12 @@ function refresh_links() {
     }
 }
 
-window.onload = function () {
-    refresh_links();
-};
+(function () {
+    var hidden = document.getElementsByClassName("need_js");
+    for (var el of hidden) {
+        el.classList.remove('need_js');
+    }
+})();
         </script>
     </body>
 </html>
