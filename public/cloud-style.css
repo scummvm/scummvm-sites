@@ -6,6 +6,10 @@ body {
     font-family: 'verdana', 'tahoma', 'arial', 'helvetica', sans-serif;
 }
 
+.need_js {
+    display: none;
+}
+
 .container {
     width: 80%;
     max-width: 500pt;

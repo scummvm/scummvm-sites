@@ -1,6 +1,6 @@
 <phpunit bootstrap="vendor/autoload.php">
     <testsuites>
-        <testsuite name="SlimSkeleton">
+        <testsuite name="Slim">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

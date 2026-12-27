@@ -1,0 +1,10 @@
+parameters:
+	level: 8
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- public/index.php
+		- src/
+		- tests/
+	dynamicConstantNames:
+		- DEV_SERVER
+
